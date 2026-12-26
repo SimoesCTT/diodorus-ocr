@@ -557,8 +557,16 @@ fn page_markdown(lines: &[Line]) -> String {
         // Table run: >=2 consecutive rows, each with >=2 cells, same count.
         if row.len() >= 2 {
             let cols = row.len();
-            let mut j = i;
-            while j < rows.len() && rows[j].len() == cols && cols >= 2 {
+            let mut j = i + 1;
+            // A table's columns line up: each row's cell starts must sit
+            // near the first row's, or it is just prose split in two.
+            while j < rows.len()
+                && rows[j].len() == cols
+                && rows[j]
+                    .iter()
+                    .zip(row.iter())
+                    .all(|(cell, head)| (cell.x0 - head.x0).abs() <= 64.0)
+            {
                 j += 1;
             }
             if j - i >= 2 {
@@ -811,7 +819,7 @@ def run_lines(images, lang, tier):
         text_detection_model_name=det,
         text_recognition_model_name=rec,
         use_doc_orientation_classify=True,
-        use_doc_unwarping=True,
+        use_doc_unwarping=False,  # flat pages: unwarping clips edges; vision engine handles warped photos
         use_textline_orientation=True,
     )
     lines = []
@@ -1303,6 +1311,18 @@ mod tests {
         assert!(md.contains("Revenue grew in every region and costs fell again."), "{md}");
         assert!(md.contains("| Item | Qty | Price |\n| --- | --- | --- |\n| Corn | 12 | $9 |"), "{md}");
         assert!(md.contains("| Corn | 12 | $9 |"), "{md}");
+    }
+
+    #[test]
+    fn split_prose_is_not_a_table() {
+        let lines = vec![
+            line("Quarterly", 60.0, 0.0, 300.0, 50.0),
+            line("Report", 320.0, 0.0, 500.0, 50.0),
+            line("Revenue", 60.0, 70.0, 200.0, 110.0),
+            line("grew in every region", 220.0, 70.0, 600.0, 110.0),
+        ];
+        let md = page_markdown(&lines);
+        assert!(!md.contains("| ---"), "{md}");
     }
 
     #[test]
