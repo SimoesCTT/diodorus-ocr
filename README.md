@@ -29,8 +29,7 @@ Model card and weights: https://github.com/SimoesCTT/diodorus-model
 | Languages | English | English, Chinese, Japanese, Korean, Latin scripts, Cyrillic, Arabic, Devanagari, Thai, Greek, Tamil, Telugu and more |
 | Daily limit | 3 files | None |
 
-To subscribe, email **amexsimoes@gmail.com** and you will be sent the
-checkout link. After payment you are emailed a monthly unlock code:
+**Subscribe to Diodorus Pro (US$9/month):** [Stripe checkout](https://buy.stripe.com/bJe3co42r7G10xj0nhbbG0B) or [Payhip](https://payhip.com/b/BoiKl). Your monthly unlock code is emailed after payment. After payment you are emailed a monthly unlock code:
 
 ```bash
 diodorus unlock YOUR-CODE
