@@ -63,8 +63,8 @@ const CODE_HASHES: &[(&str, &str)] = &[
 
 // Filled in once the Singapore Stripe link and Payhip listing are live
 // (see STORE-COPY.md). Until then the upsell routes buyers to email.
-const STRIPE_PRO_URL: &str = "";
-const PAYHIP_URL: &str = "";
+const STRIPE_PRO_URL: &str = "https://buy.stripe.com/bJe3co42r7G10xj0nhbbG0B";
+const PAYHIP_URL: &str = "https://payhip.com/b/BoiKl";
 
 fn sha256_hex(data: &[u8]) -> String {
     const K: [u32; 64] = [
