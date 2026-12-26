@@ -1,0 +1,22 @@
+[package]
+name = "diodorus-ocr"
+version = "1.0.0"
+edition = "2021"
+description = "Diodorus — OCR for PDFs and photos: Markdown, tables, JSON. Offline. Pro US$9/month."
+license = "LicenseRef-Source-Available-1.0"
+homepage = "https://simoesctt.github.io/diodorus-ocr/"
+repository = "https://github.com/SimoesCTT/diodorus-ocr"
+keywords = ["ocr", "pdf", "markdown", "document", "offline"]
+categories = ["command-line-utilities", "text-processing"]
+
+[[bin]]
+name = "diodorus"
+path = "src/main.rs"
+
+# Zero dependencies: std only.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

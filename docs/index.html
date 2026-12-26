@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diodorus — OCR to Markdown, tables and JSON, offline</title>
+<meta name="description" content="Diodorus: OCR for PDFs and photos. Markdown, tables, JSON and CSV out, offline on your own machine. Pro US$9/month.">
+<meta property="og:title" content="Diodorus — OCR to Markdown, tables and JSON">
+<meta property="og:description" content="PDFs and photos in. Structured Markdown, tables and JSON out. Offline. Pro US$9/month.">
+<meta property="og:image" content="cover.png">
+<style>
+  :root{--gold:#d4af37;--ink:#0b0b0d;--panel:#141416;--text:#ece5d3;--muted:#b8b09a}
+  *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+  header{position:relative}
+  header img.cover{width:100%;display:block}
+  .hero{position:absolute;inset:auto 0 0 0;padding:24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+  h1{margin:0;font-size:clamp(38px,7vw,72px);letter-spacing:.14em;color:var(--gold)}
+  .tag{font-size:clamp(16px,2.6vw,22px);color:var(--text);margin:4px 0 0}
+  h2{color:var(--gold);letter-spacing:.06em;margin-top:44px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid #2c2c30;border-top:3px solid var(--gold);padding:20px;border-radius:6px}
+  .price{font-size:34px;color:var(--gold)}
+  table{width:100%;border-collapse:collapse} th,td{padding:8px 10px;border-bottom:1px solid #2c2c30;text-align:left}
+  th{color:var(--gold)} code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+  pre{background:var(--panel);padding:16px;overflow:auto;border-radius:6px;border:1px solid #2c2c30}
+  a{color:var(--gold)} .muted{color:var(--muted);font-size:14px}
+  .btn{display:inline-block;background:var(--gold);color:#111;padding:12px 22px;border-radius:4px;text-decoration:none;font-weight:bold;margin:6px 8px 6px 0}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+  footer{border-top:1px solid #2c2c30;margin-top:56px;padding-top:20px}
+  img.logo{width:120px;border-radius:18px;float:right;margin:0 0 12px 16px}
+</style>
+</head>
+<body>
+<header>
+  <img class="cover" src="cover.png" alt="Golden bust of Diodorus, scroll dissolving into structured tables, golden corn emblem">
+  <div class="hero wrap">
+    <h1>DIODORUS</h1>
+    <p class="tag">OCR for PDFs and photos. Markdown, tables and JSON out — offline, on your own machine.</p>
+  </div>
+</header>
+<main class="wrap">
+  <p><img class="logo" src="logo.png" alt="Diodorus logo">
+  Diodorus of Sicily spent thirty years assembling the <em>Bibliotheca
+  historica</em>, a universal history in forty books — the whole record of
+  the known world, gathered into one library. This Diodorus does the
+  gathering for your documents: scanned PDFs, photographed pages,
+  receipts, invoices and contracts become structured Markdown with real
+  tables, JSON with boxes and confidence, and CSV — locally, with no
+  account and no cloud upload. Your documents never leave your computer.</p>
+
+  <p>Diodorus is a Rust command-line tool — std only, zero dependencies —
+  driving a local OCR model. The light tier is about 21&nbsp;MB and runs
+  on CPU; headings, paragraphs and tables are reconstructed by
+  Diodorus's own Rust code.</p>
+
+  <h2>Pay to use</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Free demo</h3>
+      <p class="price">US$0</p>
+      <ul>
+        <li>One file at a time, 3 files a day, first 3 pages</li>
+        <li>Markdown and plain text, tables included</li>
+        <li>English, light model tier, fully offline</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Diodorus Pro</h3>
+      <p class="price">US$9<span style="font-size:16px">/month</span></p>
+      <ul>
+        <li>Batch: many files or a whole folder, unlimited pages</li>
+        <li>JSON with boxes and confidence, CSV table export</li>
+        <li>High-accuracy tier and document vision engine (layout, tables, formulas)</li>
+        <li>Every language, no daily limit</li>
+      </ul>
+      <p>To subscribe, email
+      <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a> and you
+      will be sent the checkout link. Your monthly unlock code is emailed
+      after payment. No refunds.</p>
+    </div>
+  </div>
+
+  <h2>Install and use</h2>
+  <pre>git clone https://github.com/SimoesCTT/diodorus-ocr
+cd diodorus-ocr
+cargo install --path .   # Rust binary, std only, zero dependencies
+diodorus setup           # fetches the OCR runtime (one-time)
+
+diodorus ocr scan.pdf -o scan.md                      # free demo
+diodorus unlock YOUR-CODE                             # Pro, code emailed after payment
+diodorus ocr invoice.pdf --format json -o invoice.json
+diodorus ocr report.pdf --engine vl -o report.md
+diodorus ocr invoices/ --format md --output-dir markdown/</pre>
+  <p class="muted">Input: PDF, PNG, JPG, WebP, BMP, TIFF, GIF. PDF pages
+  are rendered locally. First run downloads the runtime and models;
+  after that, fully offline. The vision engine is large and wants a GPU.</p>
+
+  <h2>Benchmarks</h2>
+  <p>Published figures for the underlying models:</p>
+  <table>
+    <tr><th>Stage</th><th>Size</th><th>Published score</th></tr>
+    <tr><td>Light text detection</td><td>4.7 MB</td><td>79.0 Hmean</td></tr>
+    <tr><td>Light recognition (English)</td><td>~14 MB</td><td>85.3 average accuracy</td></tr>
+    <tr><td>High-accuracy detection (Pro)</td><td>84.3 MB</td><td>83.8 Hmean</td></tr>
+    <tr><td>High-accuracy recognition (Pro)</td><td>81 MB</td><td>86.38 average accuracy</td></tr>
+    <tr><td>Document vision engine (Pro, 0.9B)</td><td>—</td><td>97.44 OmniDocBench v1.6</td></tr>
+  </table>
+  <p class="muted">The model publisher's measurements, cited as published;
+  sources in the repository's ATTRIBUTION.md. On photographed, skewed and
+  warped pages the vision engine reports 94.67.</p>
+
+  <h2>Licence</h2>
+  <p>Diodorus's wrapper code: Source-Available Licence 1.0 (individual use
+  open; Linux distributions may not package or redistribute without prior
+  written permission). Underlying OCR models and runtime: Apache License
+  2.0 — commercial use allowed with licence and attribution notices.
+  Full texts and attribution in the
+  <a href="https://github.com/SimoesCTT/diodorus-ocr">repository</a>;
+  model card and weights in
+  <a href="https://github.com/SimoesCTT/diodorus-model">diodorus-model</a>.</p>
+
+  <footer>
+    <p>Diodorus is a product by Americo Simoes (OLYSSIPO). Support:
+    <a href="mailto:amexsimoes@gmail.com">amexsimoes@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
