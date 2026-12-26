@@ -1,5 +1,9 @@
 # Diodorus — store copy and checkout spec
 
+## Live checkout links (wired 2026-12-26)
+- Stripe: https://buy.stripe.com/bJe3co42r7G10xj0nhbbG0B
+- Payhip: https://payhip.com/b/BoiKl
+
 Browser tasks for the parent agent. No upstream vendor name anywhere in
 store copy, titles, tags or descriptions. No refund policy wording.
 Support amexsimoes@gmail.com everywhere.
