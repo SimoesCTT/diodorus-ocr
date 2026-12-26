@@ -121,6 +121,8 @@ Diodorus's independent testing; sources in `ATTRIBUTION.md`.
 ## Honest limits
 
 - First run downloads the runtime and models; after that, fully offline.
+  If the model download host is unreachable on your network, set
+  `PADDLE_PDX_MODEL_SOURCE=modelscope` and run again.
 - The light tier is CPU-friendly and fast. The vision engine is large
   and wants a GPU for comfortable speed; on CPU it will be slow.
 - In the light tier, table reconstruction is geometric (aligned rows
